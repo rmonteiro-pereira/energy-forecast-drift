@@ -1,12 +1,12 @@
 {
   "milestone": "M5",
-  "generated_at_utc": "2026-09-21T12:54:55+00:00",
+  "generated_at_utc": "2026-09-22T11:44:54+00:00",
   "is_real": true,
   "warning": null,
   "status": "ok",
   "error": null,
-  "started_at_utc": "2026-09-21T12:54:35+00:00",
-  "seconds": 19.74,
+  "started_at_utc": "2026-09-22T11:44:35+00:00",
+  "seconds": 18.93,
   "entrypoint": "python -m pipeline.daily",
   "verdict": {
     "should_retrain": true,
@@ -25,36 +25,36 @@
         "drift_type": "feature",
         "severity": "alert",
         "metric": "psi",
-        "value": 22.447589,
+        "value": 22.464152,
         "threshold": 0.2,
-        "detail": "14/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.448"
+        "detail": "15/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.464"
       },
       {
         "drift_type": "target",
         "severity": "warn",
         "metric": "psi",
-        "value": 0.047299,
+        "value": 0.044941,
         "threshold": 0.1,
-        "detail": "actual demand PSI 0.047, mean moved +1,910 MWh between the reference and current windows"
+        "detail": "actual demand PSI 0.045, mean moved +1,641 MWh between the reference and current windows"
       },
       {
         "drift_type": "prediction",
         "severity": "warn",
         "metric": "psi",
-        "value": 0.033049,
+        "value": 0.036964,
         "threshold": 0.1,
-        "detail": "forecast PSI 0.033, mean moved -1,064 MWh (label-free signal: available before the actuals arrive)"
+        "detail": "forecast PSI 0.037, mean moved -1,303 MWh (label-free signal: available before the actuals arrive)"
       },
       {
         "drift_type": "performance",
         "severity": "warn",
         "metric": "mae_degradation",
-        "value": 0.234323,
+        "value": 0.228811,
         "threshold": 0.15,
-        "detail": "MAE 2,840 -> 3,505 MWh (+23.4%), MAPE +0.57 pp"
+        "detail": "MAE 2,840 -> 3,490 MWh (+22.9%), MAPE +0.56 pp"
       }
     ],
-    "evaluated_at_utc": "2026-09-21T12:54:49+00:00"
+    "evaluated_at_utc": "2026-09-22T11:44:48+00:00"
   },
   "served_model": {
     "source": "mlflow_registry",
@@ -78,19 +78,19 @@
     {
       "step": "ingest",
       "status": "ok",
-      "seconds": 7.06,
+      "seconds": 6.56,
       "sources": "all"
     },
     {
       "step": "features",
       "status": "ok",
-      "seconds": 0.41,
+      "seconds": 0.35,
       "kind": "eia_api_v2",
       "is_real": true,
       "panel": {
-        "rows": 18736,
+        "rows": 18758,
         "start_utc": "2024-08-01T21:00:00+00:00",
-        "end_utc": "2026-09-21T12:00:00+00:00",
+        "end_utc": "2026-09-22T10:00:00+00:00",
         "missing_demand_hours": 0,
         "has_temperature": true,
         "has_weather_forecast": true
@@ -99,7 +99,7 @@
     {
       "step": "score",
       "status": "ok",
-      "seconds": 5.58,
+      "seconds": 5.31,
       "served_model": {
         "source": "mlflow_registry",
         "uri": "models:/energy-demand-forecaster@champion",
@@ -123,7 +123,7 @@
       "rows": {
         "train": 66020,
         "reference": 1344,
-        "current": 4804
+        "current": 4900
       }
     },
     {
@@ -138,12 +138,12 @@
       "status": "ok",
       "seconds": 0.24,
       "severity": "warn",
-      "days": 65
+      "days": 66
     },
     {
       "step": "drift",
       "status": "ok",
-      "seconds": 5.98,
+      "seconds": 6.0,
       "action": "retrain",
       "should_retrain": true,
       "signals": {
