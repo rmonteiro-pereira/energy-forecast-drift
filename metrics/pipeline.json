@@ -1,12 +1,12 @@
 {
   "milestone": "M5",
-  "generated_at_utc": "2026-10-16T11:30:34+00:00",
+  "generated_at_utc": "2026-10-17T10:52:39+00:00",
   "is_real": true,
   "warning": null,
   "status": "ok",
   "error": null,
-  "started_at_utc": "2026-10-16T11:30:06+00:00",
-  "seconds": 28.33,
+  "started_at_utc": "2026-10-17T10:50:05+00:00",
+  "seconds": 154.69,
   "entrypoint": "python -m pipeline.daily",
   "verdict": {
     "should_retrain": false,
@@ -46,7 +46,7 @@
         "detail": "forecast PSI 0.320, mean moved -7,614 MWh (label-free signal: available before the actuals arrive)"
       }
     ],
-    "evaluated_at_utc": "2026-10-16T11:30:27+00:00"
+    "evaluated_at_utc": "2026-10-17T10:52:32+00:00"
   },
   "served_model": {
     "source": "mlflow_registry",
@@ -69,14 +69,15 @@
   "steps": [
     {
       "step": "ingest",
-      "status": "ok",
-      "seconds": 15.2,
-      "sources": "all"
+      "status": "degraded",
+      "seconds": 140.66,
+      "exit_code": 1,
+      "note": "at least one source failed; scoring the history already in the lake"
     },
     {
       "step": "features",
       "status": "ok",
-      "seconds": 0.37,
+      "seconds": 0.41,
       "kind": "eia_api_v2",
       "is_real": true,
       "panel": {
@@ -91,7 +92,7 @@
     {
       "step": "score",
       "status": "ok",
-      "seconds": 5.45,
+      "seconds": 5.82,
       "served_model": {
         "source": "mlflow_registry",
         "uri": "models:/energy-demand-forecaster@champion",
@@ -121,21 +122,21 @@
     {
       "step": "forecast",
       "status": "ok",
-      "seconds": 0.48,
+      "seconds": 0.51,
       "history_points": 505,
       "forward_points": 24
     },
     {
       "step": "monitor",
       "status": "ok",
-      "seconds": 0.28,
+      "seconds": 0.3,
       "severity": "ok",
       "days": 90
     },
     {
       "step": "drift",
       "status": "ok",
-      "seconds": 6.54,
+      "seconds": 6.99,
       "action": "watch",
       "should_retrain": false,
       "signals": {
