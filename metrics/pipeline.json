@@ -1,12 +1,12 @@
 {
   "milestone": "M5",
-  "generated_at_utc": "2026-10-17T10:52:39+00:00",
+  "generated_at_utc": "2026-10-18T11:14:16+00:00",
   "is_real": true,
   "warning": null,
   "status": "ok",
   "error": null,
-  "started_at_utc": "2026-10-17T10:50:05+00:00",
-  "seconds": 154.69,
+  "started_at_utc": "2026-10-18T11:13:45+00:00",
+  "seconds": 31.08,
   "entrypoint": "python -m pipeline.daily",
   "verdict": {
     "should_retrain": false,
@@ -25,28 +25,28 @@
         "drift_type": "feature",
         "severity": "alert",
         "metric": "psi",
-        "value": 22.742921,
+        "value": 22.759284,
         "threshold": 0.2,
-        "detail": "18/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.743"
+        "detail": "18/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.759"
       },
       {
         "drift_type": "target",
         "severity": "alert",
         "metric": "psi",
-        "value": 0.257501,
+        "value": 0.278765,
         "threshold": 0.2,
-        "detail": "actual demand PSI 0.258, mean moved -5,228 MWh between the reference and current windows"
+        "detail": "actual demand PSI 0.279, mean moved -5,626 MWh between the reference and current windows"
       },
       {
         "drift_type": "prediction",
         "severity": "alert",
         "metric": "psi",
-        "value": 0.320408,
+        "value": 0.34543,
         "threshold": 0.2,
-        "detail": "forecast PSI 0.320, mean moved -7,614 MWh (label-free signal: available before the actuals arrive)"
+        "detail": "forecast PSI 0.345, mean moved -7,981 MWh (label-free signal: available before the actuals arrive)"
       }
     ],
-    "evaluated_at_utc": "2026-10-17T10:52:32+00:00"
+    "evaluated_at_utc": "2026-10-18T11:14:09+00:00"
   },
   "served_model": {
     "source": "mlflow_registry",
@@ -69,21 +69,20 @@
   "steps": [
     {
       "step": "ingest",
-      "status": "degraded",
-      "seconds": 140.66,
-      "exit_code": 1,
-      "note": "at least one source failed; scoring the history already in the lake"
+      "status": "ok",
+      "seconds": 18.24,
+      "sources": "all"
     },
     {
       "step": "features",
       "status": "ok",
-      "seconds": 0.41,
+      "seconds": 0.36,
       "kind": "eia_api_v2",
       "is_real": true,
       "panel": {
-        "rows": 19334,
+        "rows": 19382,
         "start_utc": "2024-08-01T21:00:00+00:00",
-        "end_utc": "2026-10-16T10:00:00+00:00",
+        "end_utc": "2026-10-18T10:00:00+00:00",
         "missing_demand_hours": 0,
         "has_temperature": true,
         "has_weather_forecast": true
@@ -92,7 +91,7 @@
     {
       "step": "score",
       "status": "ok",
-      "seconds": 5.82,
+      "seconds": 5.35,
       "served_model": {
         "source": "mlflow_registry",
         "uri": "models:/energy-demand-forecaster@champion",
@@ -116,27 +115,27 @@
       "rows": {
         "train": 66020,
         "reference": 1344,
-        "current": 7204
+        "current": 7396
       }
     },
     {
       "step": "forecast",
       "status": "ok",
-      "seconds": 0.51,
+      "seconds": 0.45,
       "history_points": 505,
       "forward_points": 24
     },
     {
       "step": "monitor",
       "status": "ok",
-      "seconds": 0.3,
+      "seconds": 0.29,
       "severity": "ok",
-      "days": 90
+      "days": 92
     },
     {
       "step": "drift",
       "status": "ok",
-      "seconds": 6.99,
+      "seconds": 6.38,
       "action": "watch",
       "should_retrain": false,
       "signals": {
