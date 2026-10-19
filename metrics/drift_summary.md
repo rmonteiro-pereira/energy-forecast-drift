@@ -1,9 +1,9 @@
 # M4 — drift report
 
-- generated: `2026-10-18T11:14:15+00:00`
+- generated: `2026-10-19T13:26:27+00:00`
 - source: `eia_api_v2`
 - reference: `2026-07-19T00:00:00+00:00` → `2026-08-02T00:00:00+00:00` (1,344 rows)
-- current: `2026-08-02T00:00:00+00:00` → `2026-10-18T10:00:00+00:00` (7,396 rows)
+- current: `2026-08-02T00:00:00+00:00` → `2026-10-19T12:00:00+00:00` (7,492 rows)
 
 
 ## Verdict: 🟡 **WATCH** (`R3b_distribution_without_measured_harm`)
@@ -15,20 +15,20 @@ Worst signal severity: `alert`. Retrain now? **no**.
 
 | Drift type | Severity | Summary |
 |---|---|---|
-| feature | 🔴 alert | 18/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.759 |
-| target | 🔴 alert | actual demand PSI 0.279, mean moved -5,626 MWh between the reference and current windows |
-| prediction | 🔴 alert | forecast PSI 0.345, mean moved -7,981 MWh (label-free signal: available before the actuals arrive) |
-| performance | 🟢 ok | MAE 2,840 -> 3,046 MWh (+7.3%), MAPE +0.31 pp |
+| feature | 🔴 alert | 18/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.767 |
+| target | 🔴 alert | actual demand PSI 0.299, mean moved -5,890 MWh between the reference and current windows |
+| prediction | 🔴 alert | forecast PSI 0.365, mean moved -8,223 MWh (label-free signal: available before the actuals arrive) |
+| performance | 🟢 ok | MAE 2,840 -> 3,027 MWh (+6.6%), MAPE +0.29 pp |
 
 ### Worst features by PSI
 
 | Feature | PSI | KS p | Severity |
 |---|---:|---:|---|
-| `demand_roll_max_24h` | 22.7593 | 0.00e+00 | alert |
-| `demand_roll_mean_168h` | 4.9595 | 0.00e+00 | alert |
-| `demand_roll_min_24h` | 1.5455 | 0.00e+00 | alert |
-| `temp_roll_mean_24h` | 1.0021 | 0.00e+00 | alert |
-| `demand_roll_std_24h` | 0.9238 | 0.00e+00 | alert |
-| `demand_roll_mean_24h` | 0.9207 | 0.00e+00 | alert |
-| `demand_same_hour_of_week_mean_4w` | 0.6413 | 0.00e+00 | alert |
-| `temp_lag_168h` | 0.6330 | 0.00e+00 | alert |
+| `demand_roll_max_24h` | 22.7672 | 0.00e+00 | alert |
+| `demand_roll_mean_168h` | 4.9750 | 0.00e+00 | alert |
+| `demand_roll_min_24h` | 1.5712 | 0.00e+00 | alert |
+| `temp_roll_mean_24h` | 1.0269 | 0.00e+00 | alert |
+| `demand_roll_std_24h` | 0.9477 | 0.00e+00 | alert |
+| `demand_roll_mean_24h` | 0.9450 | 0.00e+00 | alert |
+| `demand_same_hour_of_week_mean_4w` | 0.6578 | 0.00e+00 | alert |
+| `temp_lag_168h` | 0.6524 | 0.00e+00 | alert |
