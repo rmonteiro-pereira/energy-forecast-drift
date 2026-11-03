@@ -1,6 +1,6 @@
 {
   "milestone": "M4",
-  "generated_at_utc": "2026-11-02T16:04:16+00:00",
+  "generated_at_utc": "2026-11-03T14:23:37+00:00",
   "is_real": true,
   "warning": null,
   "verdict": {
@@ -20,28 +20,28 @@
         "drift_type": "feature",
         "severity": "alert",
         "metric": "psi",
-        "value": 22.864005,
+        "value": 22.868406,
         "threshold": 0.2,
-        "detail": "17/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.864"
+        "detail": "17/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.868"
       },
       {
         "drift_type": "target",
         "severity": "alert",
         "metric": "psi",
-        "value": 0.481565,
+        "value": 0.488196,
         "threshold": 0.2,
-        "detail": "actual demand PSI 0.482, mean moved -8,312 MWh between the reference and current windows"
+        "detail": "actual demand PSI 0.488, mean moved -8,409 MWh between the reference and current windows"
       },
       {
         "drift_type": "prediction",
         "severity": "alert",
         "metric": "psi",
-        "value": 0.603132,
+        "value": 0.613458,
         "threshold": 0.2,
-        "detail": "forecast PSI 0.603, mean moved -10,653 MWh (label-free signal: available before the actuals arrive)"
+        "detail": "forecast PSI 0.613, mean moved -10,745 MWh (label-free signal: available before the actuals arrive)"
       }
     ],
-    "evaluated_at_utc": "2026-11-02T16:04:13+00:00"
+    "evaluated_at_utc": "2026-11-03T14:23:31+00:00"
   },
   "thresholds": {
     "psi_warn": 0.1,
@@ -61,7 +61,7 @@
   "windows": {
     "strategy": "time-ordered train / reference / current; the booster is fitted on the train window only, so both scored windows are out of sample",
     "panel_start_utc": "2024-08-01T21:00:00+00:00",
-    "panel_end_utc": "2026-11-02T15:00:00+00:00",
+    "panel_end_utc": "2026-11-03T13:00:00+00:00",
     "reference_start_utc": "2026-07-19T00:00:00+00:00",
     "current_start_utc": "2026-08-02T00:00:00+00:00",
     "reference_days": 14,
@@ -96,7 +96,7 @@
     "rows": {
       "train": 66020,
       "reference": 1344,
-      "current": 8860
+      "current": 8932
     },
     "booster_source": "fitted_on_train_window"
   },
@@ -119,9 +119,9 @@
     "has_weather_forecast": true,
     "warning": null,
     "panel": {
-      "rows": 19747,
+      "rows": 19769,
       "start_utc": "2024-08-01T21:00:00+00:00",
-      "end_utc": "2026-11-02T15:00:00+00:00",
+      "end_utc": "2026-11-03T13:00:00+00:00",
       "missing_demand_hours": 0,
       "has_temperature": true,
       "has_weather_forecast": true
@@ -150,7 +150,7 @@
       "drift_type": "feature",
       "severity": "alert",
       "drift_detected": true,
-      "summary": "17/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.864",
+      "summary": "17/21 feature(s) above PSI 0.2; worst is demand_roll_max_24h at PSI 22.868",
       "description": "distribution shift in the model inputs (leading indicator)",
       "note": "deterministic calendar columns are reported but excluded from the verdict \u2014 their PSI measures which dates the windows cover, not the data",
       "columns_scored": 21,
@@ -165,7 +165,7 @@
         "month"
       ],
       "drifted_share": 0.8095,
-      "max_psi": 22.864005,
+      "max_psi": 22.868406,
       "max_psi_column": "demand_roll_max_24h",
       "columns": [
         {
@@ -175,17 +175,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 22.864005,
+            "psi": 22.868406,
             "bins": 22,
             "binning": "categorical",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.474041,
+            "statistic": 0.47828,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -198,14 +198,14 @@
               "p95": 134749.0
             },
             "current": {
-              "n": 8860,
-              "mean": 113980.7661,
-              "std": 18960.1158,
-              "p05": 87558.0,
+              "n": 8932,
+              "mean": 113769.4971,
+              "std": 19029.9845,
+              "p05": 87556.0,
               "p50": 114972.0,
               "p95": 143332.0
             },
-            "mean_shift": -13403.6833
+            "mean_shift": -13614.9523
           }
         },
         {
@@ -215,17 +215,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 5.180451,
+            "psi": 5.190515,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.585102,
+            "statistic": 0.588446,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -238,14 +238,14 @@
               "p95": 120631.9286
             },
             "current": {
-              "n": 8860,
-              "mean": 99680.0748,
-              "std": 11583.8419,
+              "n": 8932,
+              "mean": 99564.9804,
+              "std": 11607.4925,
               "p05": 84802.5179,
-              "p50": 102787.6726,
+              "p50": 102744.4286,
               "p95": 116306.0714
             },
-            "mean_shift": -11449.6041
+            "mean_shift": -11564.6985
           }
         },
         {
@@ -255,17 +255,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 1.906047,
+            "psi": 1.922169,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.509255,
+            "statistic": 0.513211,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -278,14 +278,14 @@
               "p95": 97686.0
             },
             "current": {
-              "n": 8860,
-              "mean": 83834.8341,
-              "std": 8167.2375,
+              "n": 8932,
+              "mean": 83767.8681,
+              "std": 8168.1186,
               "p05": 73165.0,
-              "p50": 82113.0,
+              "p50": 82031.0,
               "p95": 97756.0
             },
-            "mean_shift": -5254.971
+            "mean_shift": -5321.937
           }
         },
         {
@@ -295,17 +295,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 1.350866,
+            "psi": 1.366438,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.529321,
+            "statistic": 0.532971,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -318,14 +318,14 @@
               "p95": 25.7513
             },
             "current": {
-              "n": 8860,
-              "mean": 19.8419,
-              "std": 4.6694,
-              "p05": 11.7954,
-              "p50": 21.1754,
+              "n": 8932,
+              "mean": 19.7786,
+              "std": 4.7031,
+              "p05": 11.7896,
+              "p50": 21.1615,
               "p95": 25.7702
             },
-            "mean_shift": -3.6055
+            "mean_shift": -3.6688
           }
         },
         {
@@ -335,17 +335,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 1.265535,
+            "psi": 1.28105,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.484876,
+            "statistic": 0.489028,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -358,14 +358,14 @@
               "p95": 116573.5833
             },
             "current": {
-              "n": 8860,
-              "mean": 98911.5967,
-              "std": 13004.4708,
-              "p05": 80902.3333,
-              "p50": 97542.5,
+              "n": 8932,
+              "mean": 98766.3998,
+              "std": 13051.8383,
+              "p05": 80868.875,
+              "p50": 97460.25,
               "p95": 120537.5833
             },
-            "mean_shift": -8853.4386
+            "mean_shift": -8998.6355
           }
         },
         {
@@ -375,17 +375,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 1.264257,
+            "psi": 1.279656,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.480563,
+            "statistic": 0.484606,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -398,14 +398,14 @@
               "p95": 15863.8539
             },
             "current": {
-              "n": 8860,
-              "mean": 10220.0309,
-              "std": 4092.88,
-              "p05": 4464.4739,
-              "p50": 10739.2153,
+              "n": 8932,
+              "mean": 10167.5242,
+              "std": 4118.096,
+              "p05": 4266.9475,
+              "p50": 10694.8196,
               "p95": 16336.5662
             },
-            "mean_shift": -2929.1252
+            "mean_shift": -2981.6319
           }
         },
         {
@@ -415,17 +415,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.903359,
+            "psi": 0.918007,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.343864,
+            "statistic": 0.347113,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -438,14 +438,14 @@
               "p95": 31.6022
             },
             "current": {
-              "n": 8860,
-              "mean": 20.4538,
-              "std": 5.3674,
-              "p05": 9.9912,
-              "p50": 21.3105,
-              "p95": 28.0034
+              "n": 8932,
+              "mean": 20.3936,
+              "std": 5.402,
+              "p05": 9.8413,
+              "p50": 21.2473,
+              "p95": 28.0031
             },
-            "mean_shift": -4.3598
+            "mean_shift": -4.42
           }
         },
         {
@@ -455,17 +455,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.876319,
+            "psi": 0.891502,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.355006,
+            "statistic": 0.358538,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -478,14 +478,14 @@
               "p95": 27.9701
             },
             "current": {
-              "n": 8860,
-              "mean": 19.8469,
-              "std": 5.5063,
-              "p05": 10.0028,
-              "p50": 20.7177,
+              "n": 8932,
+              "mean": 19.7893,
+              "std": 5.5289,
+              "p05": 9.9912,
+              "p50": 20.7037,
               "p95": 28.0846
             },
-            "mean_shift": -3.5375
+            "mean_shift": -3.5951
           }
         },
         {
@@ -495,17 +495,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.866028,
+            "psi": 0.877974,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.287426,
+            "statistic": 0.291779,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -518,14 +518,14 @@
               "p95": 141206.0875
             },
             "current": {
-              "n": 8860,
-              "mean": 103262.8574,
-              "std": 15656.7592,
-              "p05": 79877.75,
-              "p50": 100237.75,
-              "p95": 131170.25
+              "n": 8932,
+              "mean": 103131.1724,
+              "std": 15671.5759,
+              "p05": 79824.25,
+              "p50": 99986.75,
+              "p95": 131144.75
             },
-            "mean_shift": -12000.7713
+            "mean_shift": -12132.4563
           }
         },
         {
@@ -535,17 +535,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.813125,
+            "psi": 0.827799,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.341716,
+            "statistic": 0.346087,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -558,14 +558,14 @@
               "p95": 149419.5
             },
             "current": {
-              "n": 8860,
-              "mean": 101879.4283,
-              "std": 16837.9529,
+              "n": 8932,
+              "mean": 101759.1107,
+              "std": 16830.3683,
               "p05": 77923.0,
-              "p50": 99002.0,
+              "p50": 98911.0,
               "p95": 132834.0
             },
-            "mean_shift": -15536.7652
+            "mean_shift": -15657.0828
           }
         },
         {
@@ -575,17 +575,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.69477,
+            "psi": 0.708988,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1148,
-            "current_n": 7558
+            "current_n": 7616
           },
           "ks": {
-            "statistic": 0.333538,
+            "statistic": 0.337771,
             "p_value": 0.0,
             "reference_n": 1148,
-            "current_n": 7558,
+            "current_n": 7616,
             "significant": true
           },
           "distribution": {
@@ -598,14 +598,14 @@
               "p95": 29.5957
             },
             "current": {
-              "n": 7558,
-              "mean": 19.7266,
-              "std": 5.9295,
-              "p05": 8.8569,
-              "p50": 20.1094,
-              "p95": 28.496
+              "n": 7616,
+              "mean": 19.6724,
+              "std": 5.9456,
+              "p05": 8.863,
+              "p50": 20.0365,
+              "p95": 28.492
             },
-            "mean_shift": -3.9655
+            "mean_shift": -4.0197
           }
         },
         {
@@ -615,17 +615,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.596627,
+            "psi": 0.607888,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.308163,
+            "statistic": 0.31194,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -638,14 +638,14 @@
               "p95": 149419.5
             },
             "current": {
-              "n": 8860,
-              "mean": 100330.1377,
-              "std": 16994.3276,
-              "p05": 77336.0,
-              "p50": 96382.0,
-              "p95": 132515.0
+              "n": 8932,
+              "mean": 100223.6647,
+              "std": 16973.9854,
+              "p05": 77369.0,
+              "p50": 96294.0,
+              "p95": 132426.0
             },
-            "mean_shift": -12785.7522
+            "mean_shift": -12892.2252
           }
         },
         {
@@ -655,17 +655,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.588966,
+            "psi": 0.601758,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1148,
-            "current_n": 7558
+            "current_n": 7616
           },
           "ks": {
-            "statistic": 0.284995,
+            "statistic": 0.290201,
             "p_value": 0.0,
             "reference_n": 1148,
-            "current_n": 7558,
+            "current_n": 7616,
             "significant": true
           },
           "distribution": {
@@ -678,14 +678,14 @@
               "p95": 20.7398
             },
             "current": {
-              "n": 7558,
-              "mean": 13.9878,
-              "std": 5.9098,
-              "p05": 3.2681,
-              "p50": 15.257,
-              "p95": 21.4644
+              "n": 7616,
+              "mean": 13.9346,
+              "std": 5.9206,
+              "p05": 3.2724,
+              "p50": 15.167,
+              "p95": 21.4627
             },
-            "mean_shift": -2.7121
+            "mean_shift": -2.7653
           }
         },
         {
@@ -695,17 +695,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.484316,
+            "psi": 0.4978,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1288,
-            "current_n": 8489
+            "current_n": 8558
           },
           "ks": {
-            "statistic": 0.295545,
+            "statistic": 0.299529,
             "p_value": 0.0,
             "reference_n": 1288,
-            "current_n": 8489,
+            "current_n": 8558,
             "significant": true
           },
           "distribution": {
@@ -718,14 +718,14 @@
               "p95": 131705.0
             },
             "current": {
-              "n": 8489,
-              "mean": 98897.7705,
-              "std": 16863.4898,
-              "p05": 77062.0,
-              "p50": 94384.0,
-              "p95": 132008.0
+              "n": 8558,
+              "mean": 98753.1125,
+              "std": 16875.196,
+              "p05": 77009.0,
+              "p50": 94287.0,
+              "p95": 131962.1
             },
-            "mean_shift": -8834.5346
+            "mean_shift": -8979.1926
           }
         },
         {
@@ -735,17 +735,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.478552,
+            "psi": 0.491689,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.305051,
+            "statistic": 0.309141,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -758,14 +758,14 @@
               "p95": 133039.15
             },
             "current": {
-              "n": 8860,
-              "mean": 99192.8468,
-              "std": 16875.239,
-              "p05": 77182.0,
-              "p50": 94604.0,
-              "p95": 132204.0
+              "n": 8932,
+              "mean": 99048.853,
+              "std": 16886.0796,
+              "p05": 77067.0,
+              "p50": 94490.0,
+              "p95": 132084.0
             },
-            "mean_shift": -9507.0431
+            "mean_shift": -9651.0369
           }
         },
         {
@@ -775,17 +775,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.466141,
+            "psi": 0.478862,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.304143,
+            "statistic": 0.307653,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -798,14 +798,14 @@
               "p95": 132853.0
             },
             "current": {
-              "n": 8860,
-              "mean": 98736.6912,
-              "std": 16920.27,
+              "n": 8932,
+              "mean": 98595.7756,
+              "std": 16926.2513,
               "p05": 76276.0,
-              "p50": 93553.0,
+              "p50": 93360.0,
               "p95": 131115.0
             },
-            "mean_shift": -8813.3088
+            "mean_shift": -8954.2244
           }
         },
         {
@@ -815,17 +815,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.263543,
+            "psi": 0.257933,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1148,
-            "current_n": 7558
+            "current_n": 7616
           },
           "ks": {
-            "statistic": 0.116296,
+            "statistic": 0.114614,
             "p_value": 0.0,
             "reference_n": 1148,
-            "current_n": 7558,
+            "current_n": 7616,
             "significant": true
           },
           "distribution": {
@@ -838,14 +838,14 @@
               "p95": 2.9994
             },
             "current": {
-              "n": 7558,
-              "mean": -0.9398,
-              "std": 3.9378,
-              "p05": -8.6832,
-              "p50": -0.6533,
-              "p95": 5.1929
+              "n": 7616,
+              "mean": -0.9368,
+              "std": 3.926,
+              "p05": -8.6598,
+              "p50": -0.6534,
+              "p95": 5.1587
             },
-            "mean_shift": 0.3626
+            "mean_shift": 0.3656
           }
         },
         {
@@ -855,17 +855,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.14321,
+            "psi": 0.145153,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1148,
-            "current_n": 7558
+            "current_n": 7616
           },
           "ks": {
-            "statistic": 0.144254,
+            "statistic": 0.145345,
             "p_value": 0.0,
             "reference_n": 1148,
-            "current_n": 7558,
+            "current_n": 7616,
             "significant": true
           },
           "distribution": {
@@ -878,14 +878,14 @@
               "p95": 88.2526
             },
             "current": {
-              "n": 7558,
-              "mean": 71.9279,
-              "std": 13.5792,
-              "p05": 46.6239,
-              "p50": 74.1624,
-              "p95": 89.7521
+              "n": 7616,
+              "mean": 71.9201,
+              "std": 13.5466,
+              "p05": 46.6524,
+              "p50": 74.151,
+              "p95": 89.7493
             },
-            "mean_shift": 4.0789
+            "mean_shift": 4.0711
           }
         },
         {
@@ -895,17 +895,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.11781,
+            "psi": 0.11992,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1148,
-            "current_n": 7558
+            "current_n": 7616
           },
           "ks": {
-            "statistic": 0.149375,
+            "statistic": 0.151568,
             "p_value": 0.0,
             "reference_n": 1148,
-            "current_n": 7558,
+            "current_n": 7616,
             "significant": true
           },
           "distribution": {
@@ -918,14 +918,14 @@
               "p95": 18.9764
             },
             "current": {
-              "n": 7558,
-              "mean": 10.5094,
-              "std": 3.586,
-              "p05": 5.8627,
-              "p50": 9.8202,
-              "p95": 17.7103
+              "n": 7616,
+              "mean": 10.4956,
+              "std": 3.5816,
+              "p05": 5.8638,
+              "p50": 9.8185,
+              "p95": 17.6869
             },
-            "mean_shift": -0.8637
+            "mean_shift": -0.8775
           }
         },
         {
@@ -935,17 +935,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.097556,
+            "psi": 0.10219,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1148,
-            "current_n": 7558
+            "current_n": 7616
           },
           "ks": {
-            "statistic": 0.119716,
+            "statistic": 0.12205,
             "p_value": 0.0,
             "reference_n": 1148,
-            "current_n": 7558,
+            "current_n": 7616,
             "significant": true
           },
           "distribution": {
@@ -958,14 +958,14 @@
               "p95": 97.2507
             },
             "current": {
-              "n": 7558,
-              "mean": 56.8022,
-              "std": 28.5222,
-              "p05": 2.6211,
-              "p50": 59.1538,
-              "p95": 99.0191
+              "n": 7616,
+              "mean": 57.0562,
+              "std": 28.591,
+              "p05": 2.6296,
+              "p50": 59.4145,
+              "p95": 99.2821
             },
-            "mean_shift": 5.3101
+            "mean_shift": 5.5641
           }
         },
         {
@@ -975,17 +975,17 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.088022,
+            "psi": 0.088342,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1148,
-            "current_n": 7558
+            "current_n": 7616
           },
           "ks": {
-            "statistic": 0.10413,
+            "statistic": 0.103867,
             "p_value": 0.0,
             "reference_n": 1148,
-            "current_n": 7558,
+            "current_n": 7616,
             "significant": true
           },
           "distribution": {
@@ -998,14 +998,14 @@
               "p95": 11.9
             },
             "current": {
-              "n": 7558,
-              "mean": 6.3288,
-              "std": 2.7519,
+              "n": 7616,
+              "mean": 6.3273,
+              "std": 2.7462,
               "p05": 3.0,
               "p50": 5.9,
-              "p95": 11.7
+              "p95": 11.625
             },
-            "mean_shift": 0.4474
+            "mean_shift": 0.4459
           }
         },
         {
@@ -1015,17 +1015,17 @@
           "insufficient_data": false,
           "deterministic": true,
           "psi": {
-            "psi": 22.203521,
+            "psi": 22.235314,
             "bins": 3,
             "binning": "categorical",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
             "statistic": 0.928571,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -1038,14 +1038,14 @@
               "p95": 8.0
             },
             "current": {
-              "n": 8860,
-              "mean": 9.0388,
-              "std": 0.8459,
+              "n": 8932,
+              "mean": 9.0546,
+              "std": 0.8605,
               "p05": 8.0,
               "p50": 9.0,
               "p95": 10.0
             },
-            "mean_shift": 1.9674
+            "mean_shift": 1.9832
           }
         },
         {
@@ -1055,17 +1055,17 @@
           "insufficient_data": false,
           "deterministic": true,
           "psi": {
-            "psi": 0.216816,
+            "psi": 0.21489,
             "bins": 2,
             "binning": "categorical",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.02167,
-            "p_value": 0.63903672,
+            "statistic": 0.021496,
+            "p_value": 0.64847875,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": false
           },
           "distribution": {
@@ -1078,14 +1078,14 @@
               "p95": 0.0
             },
             "current": {
-              "n": 8860,
-              "mean": 0.0217,
-              "std": 0.1456,
+              "n": 8932,
+              "mean": 0.0215,
+              "std": 0.145,
               "p05": 0.0,
               "p50": 0.0,
               "p95": 0.0
             },
-            "mean_shift": 0.0217
+            "mean_shift": 0.0215
           }
         },
         {
@@ -1095,17 +1095,17 @@
           "insufficient_data": false,
           "deterministic": true,
           "psi": {
-            "psi": 0.000658,
+            "psi": 0.000979,
             "bins": 7,
             "binning": "categorical",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.00861,
-            "p_value": 0.99999397,
+            "statistic": 0.007613,
+            "p_value": 0.99999987,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": false
           },
           "distribution": {
@@ -1118,14 +1118,14 @@
               "p95": 6.0
             },
             "current": {
-              "n": 8860,
-              "mean": 3.0217,
-              "std": 2.0174,
+              "n": 8932,
+              "mean": 3.0002,
+              "std": 2.0254,
               "p05": 0.0,
               "p50": 3.0,
               "p95": 6.0
             },
-            "mean_shift": 0.0217
+            "mean_shift": 0.0002
           }
         },
         {
@@ -1135,17 +1135,17 @@
           "insufficient_data": false,
           "deterministic": true,
           "psi": {
-            "psi": 0.000213,
+            "psi": 9.8e-05,
             "bins": 2,
             "binning": "categorical",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.006611,
+            "statistic": 0.004478,
             "p_value": 1.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": false
           },
           "distribution": {
@@ -1158,14 +1158,14 @@
               "p95": 1.0
             },
             "current": {
-              "n": 8860,
-              "mean": 0.2923,
-              "std": 0.4549,
+              "n": 8932,
+              "mean": 0.2902,
+              "std": 0.4539,
               "p05": 0.0,
               "p50": 0.0,
               "p95": 1.0
             },
-            "mean_shift": 0.0066
+            "mean_shift": 0.0045
           }
         },
         {
@@ -1179,13 +1179,13 @@
             "bins": 24,
             "binning": "categorical",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.001392,
+            "statistic": 0.001381,
             "p_value": 1.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": false
           },
           "distribution": {
@@ -1198,14 +1198,14 @@
               "p95": 23.0
             },
             "current": {
-              "n": 8860,
-              "mean": 12.5221,
+              "n": 8932,
+              "mean": 12.5219,
               "std": 6.9225,
               "p05": 2.0,
               "p50": 13.0,
               "p95": 23.0
             },
-            "mean_shift": 0.0221
+            "mean_shift": 0.0219
           }
         },
         {
@@ -1219,13 +1219,13 @@
             "bins": 24,
             "binning": "categorical",
             "reference_n": 1344,
-            "current_n": 8860
+            "current_n": 8932
           },
           "ks": {
-            "statistic": 0.001392,
+            "statistic": 0.001381,
             "p_value": 1.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": false
           },
           "distribution": {
@@ -1238,14 +1238,14 @@
               "p95": 22.0
             },
             "current": {
-              "n": 8860,
-              "mean": 11.4779,
+              "n": 8932,
+              "mean": 11.4781,
               "std": 6.9225,
               "p05": 1.0,
               "p50": 11.0,
               "p95": 22.0
             },
-            "mean_shift": -0.0221
+            "mean_shift": -0.0219
           }
         }
       ]
@@ -1254,14 +1254,14 @@
       "drift_type": "target",
       "severity": "alert",
       "drift_detected": true,
-      "summary": "actual demand PSI 0.482, mean moved -8,312 MWh between the reference and current windows",
+      "summary": "actual demand PSI 0.488, mean moved -8,409 MWh between the reference and current windows",
       "description": "distribution shift in the observed demand (a new load regime)",
       "columns_scored": 1,
       "columns_alerting": 1,
       "columns_warning": 0,
       "columns_excluded_deterministic": [],
       "drifted_share": 1.0,
-      "max_psi": 0.481565,
+      "max_psi": 0.488196,
       "max_psi_column": "y_actual_demand_mwh",
       "columns": [
         {
@@ -1271,79 +1271,79 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.481565,
+            "psi": 0.488196,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "by_bin": [
               {
                 "bin": "[-inf, 8.917e+04)",
                 "reference_share": 0.098214,
-                "current_share": 0.347404,
-                "contribution": 0.314811
+                "current_share": 0.348186,
+                "contribution": 0.316361
               },
               {
                 "bin": "[8.917e+04, 9.317e+04)",
                 "reference_share": 0.10119,
-                "current_share": 0.128894,
-                "contribution": 0.006704
+                "current_share": 0.131661,
+                "contribution": 0.008021
               },
               {
                 "bin": "[9.317e+04, 9.689e+04)",
                 "reference_share": 0.098214,
-                "current_share": 0.087133,
-                "contribution": 0.001327
+                "current_share": 0.087103,
+                "contribution": 0.001334
               },
               {
                 "bin": "[9.689e+04, 1.012e+05)",
                 "reference_share": 0.10119,
-                "current_share": 0.070429,
-                "contribution": 0.011148
+                "current_share": 0.069861,
+                "contribution": 0.011607
               },
               {
                 "bin": "[1.012e+05, 1.058e+05)",
                 "reference_share": 0.10119,
-                "current_share": 0.066817,
-                "contribution": 0.014266
+                "current_share": 0.066279,
+                "contribution": 0.014773
               },
               {
                 "bin": "[1.058e+05, 1.112e+05)",
                 "reference_share": 0.098214,
-                "current_share": 0.066366,
-                "contribution": 0.012484
+                "current_share": 0.065831,
+                "contribution": 0.012956
               },
               {
                 "bin": "[1.112e+05, 1.164e+05)",
                 "reference_share": 0.10119,
-                "current_share": 0.0614,
-                "contribution": 0.01988
+                "current_share": 0.060905,
+                "contribution": 0.020453
               },
               {
                 "bin": "[1.164e+05, 1.209e+05)",
                 "reference_share": 0.098214,
-                "current_share": 0.041084,
-                "contribution": 0.049792
+                "current_share": 0.040752,
+                "contribution": 0.050546
               },
               {
                 "bin": "[1.209e+05, 1.263e+05)",
                 "reference_share": 0.10119,
-                "current_share": 0.043341,
-                "contribution": 0.049051
+                "current_share": 0.042991,
+                "contribution": 0.049818
               },
               {
                 "bin": "[1.263e+05, +inf)",
                 "reference_share": 0.10119,
-                "current_share": 0.087133,
-                "contribution": 0.002103
+                "current_share": 0.086431,
+                "contribution": 0.002327
               }
             ]
           },
           "ks": {
-            "statistic": 0.285589,
+            "statistic": 0.289101,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -1356,14 +1356,14 @@
               "p95": 130164.0
             },
             "current": {
-              "n": 8860,
-              "mean": 98610.3315,
-              "std": 16903.0785,
-              "p05": 76953.0,
-              "p50": 94160.0,
-              "p95": 132063.0
+              "n": 8932,
+              "mean": 98514.1417,
+              "std": 16876.1706,
+              "p05": 76969.0,
+              "p50": 94035.0,
+              "p95": 132008.0
             },
-            "mean_shift": -8312.4364
+            "mean_shift": -8408.6262
           }
         }
       ]
@@ -1372,14 +1372,14 @@
       "drift_type": "prediction",
       "severity": "alert",
       "drift_detected": true,
-      "summary": "forecast PSI 0.603, mean moved -10,653 MWh (label-free signal: available before the actuals arrive)",
+      "summary": "forecast PSI 0.613, mean moved -10,745 MWh (label-free signal: available before the actuals arrive)",
       "description": "distribution shift in the model output; the only drift signal that needs no ground truth, so it is the earliest one available",
       "columns_scored": 1,
       "columns_alerting": 1,
       "columns_warning": 0,
       "columns_excluded_deterministic": [],
       "drifted_share": 1.0,
-      "max_psi": 0.603132,
+      "max_psi": 0.613458,
       "max_psi_column": "yhat_forecast_mwh",
       "columns": [
         {
@@ -1389,79 +1389,79 @@
           "insufficient_data": false,
           "deterministic": false,
           "psi": {
-            "psi": 0.603132,
+            "psi": 0.613458,
             "bins": 10,
             "binning": "quantile",
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "by_bin": [
               {
                 "bin": "[-inf, 8.9e+04)",
                 "reference_share": 0.100446,
-                "current_share": 0.389955,
-                "contribution": 0.392691
+                "current_share": 0.392521,
+                "contribution": 0.398088
               },
               {
                 "bin": "[8.9e+04, 9.322e+04)",
                 "reference_share": 0.099702,
-                "current_share": 0.123363,
-                "contribution": 0.005039
+                "current_share": 0.12472,
+                "contribution": 0.005601
               },
               {
                 "bin": "[9.322e+04, 9.711e+04)",
                 "reference_share": 0.099702,
-                "current_share": 0.085553,
-                "contribution": 0.002166
+                "current_share": 0.084863,
+                "contribution": 0.002391
               },
               {
                 "bin": "[9.711e+04, 1.018e+05)",
                 "reference_share": 0.100446,
-                "current_share": 0.078442,
-                "contribution": 0.005441
+                "current_share": 0.07781,
+                "contribution": 0.00578
               },
               {
                 "bin": "[1.018e+05, 1.07e+05)",
                 "reference_share": 0.099702,
-                "current_share": 0.075734,
-                "contribution": 0.006591
+                "current_share": 0.075123,
+                "contribution": 0.006957
               },
               {
                 "bin": "[1.07e+05, 1.12e+05)",
                 "reference_share": 0.099702,
-                "current_share": 0.057111,
-                "contribution": 0.023732
+                "current_share": 0.05665,
+                "contribution": 0.024337
               },
               {
                 "bin": "[1.12e+05, 1.167e+05)",
                 "reference_share": 0.100446,
-                "current_share": 0.046501,
-                "contribution": 0.041546
+                "current_share": 0.046126,
+                "contribution": 0.042274
               },
               {
                 "bin": "[1.167e+05, 1.218e+05)",
                 "reference_share": 0.099702,
-                "current_share": 0.039052,
-                "contribution": 0.056848
+                "current_share": 0.038737,
+                "contribution": 0.057636
               },
               {
                 "bin": "[1.218e+05, 1.267e+05)",
                 "reference_share": 0.099702,
-                "current_share": 0.041196,
-                "contribution": 0.05171
+                "current_share": 0.040864,
+                "contribution": 0.05248
               },
               {
                 "bin": "[1.267e+05, +inf)",
                 "reference_share": 0.100446,
-                "current_share": 0.063093,
-                "contribution": 0.01737
+                "current_share": 0.062584,
+                "contribution": 0.017913
               }
             ]
           },
           "ks": {
-            "statistic": 0.320909,
+            "statistic": 0.324472,
             "p_value": 0.0,
             "reference_n": 1344,
-            "current_n": 8860,
+            "current_n": 8932,
             "significant": true
           },
           "distribution": {
@@ -1474,14 +1474,14 @@
               "p95": 130277.7774
             },
             "current": {
-              "n": 8860,
-              "mean": 96860.624,
-              "std": 16146.2256,
-              "p05": 76185.8792,
-              "p50": 92746.6521,
-              "p95": 128846.1318
+              "n": 8932,
+              "mean": 96768.2476,
+              "std": 16121.0912,
+              "p05": 76146.7538,
+              "p50": 92587.8029,
+              "p95": 128816.5842
             },
-            "mean_shift": -10652.6896
+            "mean_shift": -10745.066
           }
         }
       ]
@@ -1490,7 +1490,7 @@
       "drift_type": "performance",
       "severity": "ok",
       "drift_detected": false,
-      "summary": "MAE 2,840 -> 2,859 MWh (+0.7%), MAPE +0.19 pp",
+      "summary": "MAE 2,840 -> 2,850 MWh (+0.4%), MAPE +0.19 pp",
       "description": "degradation of the frozen model's rolling error; the only signal that proves harm, and the slowest, because it waits for the actuals",
       "reference": {
         "n": 1344,
@@ -1500,14 +1500,14 @@
         "bias": 590.5457
       },
       "current": {
-        "n": 8860,
-        "mae": 2858.997,
-        "mape_pct": 2.8181,
-        "rmse": 3739.965,
-        "bias": -1749.7075
+        "n": 8932,
+        "mae": 2850.1288,
+        "mape_pct": 2.8117,
+        "rmse": 3729.5221,
+        "bias": -1745.8941
       },
-      "mae_degradation": 0.006689,
-      "mape_degradation_pp": 0.1933,
+      "mae_degradation": 0.003567,
+      "mape_degradation_pp": 0.1869,
       "rolling_window_hours": 168,
       "worst_rolling_mae": 4405.4132,
       "worst_rolling_mae_day_utc": "2026-09-10T00:00:00+00:00",
@@ -2565,22 +2565,32 @@
         {
           "day_utc": "2026-11-01T00:00:00+00:00",
           "window": "current",
-          "mae": 1866.36,
-          "mape_pct": 2.2849,
-          "bias": -1240.79,
-          "mae_rolling": 1876.1,
-          "mape_rolling": 2.1857,
-          "n": 94
+          "mae": 1933.51,
+          "mape_pct": 2.3562,
+          "bias": -1320.98,
+          "mae_rolling": 1885.69,
+          "mape_rolling": 2.1959,
+          "n": 96
         },
         {
           "day_utc": "2026-11-02T00:00:00+00:00",
           "window": "current",
-          "mae": 1537.92,
-          "mape_pct": 1.8617,
-          "bias": 139.88,
-          "mae_rolling": 1673.85,
-          "mape_rolling": 1.9701,
-          "n": 30
+          "mae": 1575.57,
+          "mape_pct": 1.8619,
+          "bias": -586.59,
+          "mae_rolling": 1688.82,
+          "mape_rolling": 1.9803,
+          "n": 86
+        },
+        {
+          "day_utc": "2026-11-03T00:00:00+00:00",
+          "window": "current",
+          "mae": 1935.38,
+          "mape_pct": 2.1654,
+          "bias": -1935.38,
+          "mae_rolling": 1713.07,
+          "mape_rolling": 2.0038,
+          "n": 14
         }
       ]
     }
@@ -3622,22 +3632,32 @@
       {
         "day_utc": "2026-11-01T00:00:00+00:00",
         "window": "current",
-        "n": 670,
-        "target_psi": 9.237767,
-        "prediction_psi": 9.786995,
+        "n": 672,
+        "target_psi": 9.2382,
+        "prediction_psi": 9.788473,
         "feature_max_psi": 24.701464,
         "feature_max_column": "demand_roll_max_24h",
-        "mae": 1866.36
+        "mae": 1933.51
       },
       {
         "day_utc": "2026-11-02T00:00:00+00:00",
         "window": "current",
-        "n": 604,
-        "target_psi": 9.291744,
-        "prediction_psi": 9.73838,
+        "n": 662,
+        "target_psi": 9.289321,
+        "prediction_psi": 9.739342,
         "feature_max_psi": 24.701464,
         "feature_max_column": "demand_roll_max_24h",
-        "mae": 1537.92
+        "mae": 1575.57
+      },
+      {
+        "day_utc": "2026-11-03T00:00:00+00:00",
+        "window": "current",
+        "n": 580,
+        "target_psi": 9.309008,
+        "prediction_psi": 9.734337,
+        "feature_max_psi": 24.701464,
+        "feature_max_column": "demand_roll_max_24h",
+        "mae": 1935.38
       }
     ]
   },
@@ -3650,7 +3670,7 @@
       {
         "column": "horizon_h",
         "method": "Wasserstein distance (normed)",
-        "score": 0.0031958,
+        "score": 0.00317004,
         "threshold": 0.1,
         "drift_detected": true,
         "metric_name": "ValueDrift(column=horizon_h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3658,7 +3678,7 @@
       {
         "column": "is_weekend",
         "method": "Jensen-Shannon distance",
-        "score": 0.00515606,
+        "score": 0.00349665,
         "threshold": 0.1,
         "drift_detected": true,
         "metric_name": "ValueDrift(column=is_weekend,method=Jensen-Shannon distance,threshold=0.1)"
@@ -3666,7 +3686,7 @@
       {
         "column": "is_holiday",
         "method": "Jensen-Shannon distance",
-        "score": 0.08700427,
+        "score": 0.08665013,
         "threshold": 0.1,
         "drift_detected": true,
         "metric_name": "ValueDrift(column=is_holiday,method=Jensen-Shannon distance,threshold=0.1)"
@@ -3674,7 +3694,7 @@
       {
         "column": "demand_lag_24h",
         "method": "Wasserstein distance (normed)",
-        "score": 0.6549927,
+        "score": 0.66481856,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_lag_24h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3682,7 +3702,7 @@
       {
         "column": "demand_lag_48h",
         "method": "Wasserstein distance (normed)",
-        "score": 0.63942475,
+        "score": 0.64899133,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_lag_48h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3690,7 +3710,7 @@
       {
         "column": "demand_lag_168h",
         "method": "Wasserstein distance (normed)",
-        "score": 0.70937038,
+        "score": 0.71527764,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_lag_168h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3698,7 +3718,7 @@
       {
         "column": "demand_lag_336h",
         "method": "Wasserstein distance (normed)",
-        "score": 0.91598947,
+        "score": 0.92308295,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_lag_336h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3706,7 +3726,7 @@
       {
         "column": "demand_same_hour_of_week_mean_4w",
         "method": "Wasserstein distance (normed)",
-        "score": 0.75366748,
+        "score": 0.76193751,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_same_hour_of_week_mean_4w,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3714,7 +3734,7 @@
       {
         "column": "demand_last_1h",
         "method": "Wasserstein distance (normed)",
-        "score": 0.66136976,
+        "score": 0.67114357,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_last_1h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3722,7 +3742,7 @@
       {
         "column": "demand_roll_mean_24h",
         "method": "Wasserstein distance (normed)",
-        "score": 1.5671372,
+        "score": 1.5890234,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_roll_mean_24h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3730,7 +3750,7 @@
       {
         "column": "demand_roll_std_24h",
         "method": "Wasserstein distance (normed)",
-        "score": 1.91340183,
+        "score": 1.94438561,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_roll_std_24h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3738,7 +3758,7 @@
       {
         "column": "demand_roll_min_24h",
         "method": "Wasserstein distance (normed)",
-        "score": 1.17315058,
+        "score": 1.18686394,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_roll_min_24h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3746,7 +3766,7 @@
       {
         "column": "demand_roll_max_24h",
         "method": "Wasserstein distance (normed)",
-        "score": 2.08441414,
+        "score": 2.11055829,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_roll_max_24h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3754,7 +3774,7 @@
       {
         "column": "demand_roll_mean_168h",
         "method": "Wasserstein distance (normed)",
-        "score": 1.76076906,
+        "score": 1.77846876,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=demand_roll_mean_168h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3762,7 +3782,7 @@
       {
         "column": "temp_lag_168h",
         "method": "Wasserstein distance (normed)",
-        "score": 1.18811478,
+        "score": 1.20451445,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=temp_lag_168h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3770,7 +3790,7 @@
       {
         "column": "temp_last_1h",
         "method": "Wasserstein distance (normed)",
-        "score": 1.34490003,
+        "score": 1.36543992,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=temp_last_1h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3778,7 +3798,7 @@
       {
         "column": "temp_roll_mean_24h",
         "method": "Wasserstein distance (normed)",
-        "score": 2.7125658,
+        "score": 2.75943562,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=temp_roll_mean_24h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3786,7 +3806,7 @@
       {
         "column": "temp_fcst_target",
         "method": "Wasserstein distance (normed)",
-        "score": 1.07082945,
+        "score": 1.08537971,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=temp_fcst_target,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3794,7 +3814,7 @@
       {
         "column": "temp_fcst_spread_target",
         "method": "Wasserstein distance (normed)",
-        "score": 0.1881629,
+        "score": 0.1885855,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=temp_fcst_spread_target,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3802,7 +3822,7 @@
       {
         "column": "humidity_fcst_target",
         "method": "Wasserstein distance (normed)",
-        "score": 0.27135301,
+        "score": 0.2708127,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=humidity_fcst_target,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3810,7 +3830,7 @@
       {
         "column": "dewpoint_fcst_target",
         "method": "Wasserstein distance (normed)",
-        "score": 1.17630924,
+        "score": 1.19280627,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=dewpoint_fcst_target,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3818,7 +3838,7 @@
       {
         "column": "wind_fcst_target",
         "method": "Wasserstein distance (normed)",
-        "score": 0.21563245,
+        "score": 0.2181661,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=wind_fcst_target,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3826,7 +3846,7 @@
       {
         "column": "cloud_fcst_target",
         "method": "Wasserstein distance (normed)",
-        "score": 0.24604619,
+        "score": 0.25480184,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=cloud_fcst_target,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3834,7 +3854,7 @@
       {
         "column": "temp_fcst_target_minus_lag_168h",
         "method": "Wasserstein distance (normed)",
-        "score": 0.20183689,
+        "score": 0.20116295,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=temp_fcst_target_minus_lag_168h,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3842,7 +3862,7 @@
       {
         "column": "y",
         "method": "Wasserstein distance (normed)",
-        "score": 0.64127655,
+        "score": 0.64752946,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=y,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3850,7 +3870,7 @@
       {
         "column": "prediction",
         "method": "Wasserstein distance (normed)",
-        "score": 0.75937846,
+        "score": 0.76577098,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=prediction,method=Wasserstein distance (normed),threshold=0.1)"
@@ -3858,7 +3878,7 @@
       {
         "column": "hour",
         "method": "Jensen-Shannon distance",
-        "score": 0.00116208,
+        "score": 0.00115271,
         "threshold": 0.1,
         "drift_detected": true,
         "metric_name": "ValueDrift(column=hour,method=Jensen-Shannon distance,threshold=0.1)"
@@ -3866,7 +3886,7 @@
       {
         "column": "dayofweek",
         "method": "Jensen-Shannon distance",
-        "score": 0.00907002,
+        "score": 0.01106433,
         "threshold": 0.1,
         "drift_detected": true,
         "metric_name": "ValueDrift(column=dayofweek,method=Jensen-Shannon distance,threshold=0.1)"
@@ -3874,7 +3894,7 @@
       {
         "column": "month",
         "method": "Jensen-Shannon distance",
-        "score": 0.77437105,
+        "score": 0.77453968,
         "threshold": 0.1,
         "drift_detected": false,
         "metric_name": "ValueDrift(column=month,method=Jensen-Shannon distance,threshold=0.1)"
