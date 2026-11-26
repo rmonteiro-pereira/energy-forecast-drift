@@ -1,12 +1,12 @@
 {
   "milestone": "M5",
-  "generated_at_utc": "2026-11-25T17:18:45+00:00",
+  "generated_at_utc": "2026-11-26T17:02:07+00:00",
   "is_real": true,
   "warning": null,
   "status": "ok",
   "error": null,
-  "started_at_utc": "2026-11-25T17:18:09+00:00",
-  "seconds": 35.11,
+  "started_at_utc": "2026-11-26T16:58:42+00:00",
+  "seconds": 205.12,
   "entrypoint": "python -m pipeline.daily",
   "verdict": {
     "should_retrain": false,
@@ -41,12 +41,12 @@
         "drift_type": "prediction",
         "severity": "alert",
         "metric": "psi",
-        "value": 0.786713,
+        "value": 0.786565,
         "threshold": 0.2,
-        "detail": "forecast PSI 0.787, mean moved -12,376 MWh (label-free signal: available before the actuals arrive)"
+        "detail": "forecast PSI 0.787, mean moved -12,375 MWh (label-free signal: available before the actuals arrive)"
       }
     ],
-    "evaluated_at_utc": "2026-11-25T17:18:39+00:00"
+    "evaluated_at_utc": "2026-11-26T17:02:00+00:00"
   },
   "served_model": {
     "source": "mlflow_registry",
@@ -69,14 +69,15 @@
   "steps": [
     {
       "step": "ingest",
-      "status": "ok",
-      "seconds": 24.51,
-      "sources": "all"
+      "status": "degraded",
+      "seconds": 190.59,
+      "exit_code": 1,
+      "note": "at least one source failed; scoring the history already in the lake"
     },
     {
       "step": "features",
       "status": "ok",
-      "seconds": 0.33,
+      "seconds": 0.39,
       "kind": "eia_api_v2",
       "is_real": true,
       "panel": {
@@ -91,7 +92,7 @@
     {
       "step": "score",
       "status": "ok",
-      "seconds": 4.43,
+      "seconds": 5.83,
       "served_model": {
         "source": "mlflow_registry",
         "uri": "models:/energy-demand-forecaster@champion",
@@ -121,21 +122,21 @@
     {
       "step": "forecast",
       "status": "ok",
-      "seconds": 0.24,
+      "seconds": 0.34,
       "history_points": 505,
       "forward_points": 24
     },
     {
       "step": "monitor",
       "status": "ok",
-      "seconds": 0.23,
+      "seconds": 0.34,
       "severity": "ok",
       "days": 130
     },
     {
       "step": "drift",
       "status": "ok",
-      "seconds": 5.36,
+      "seconds": 7.63,
       "action": "watch",
       "should_retrain": false,
       "signals": {
