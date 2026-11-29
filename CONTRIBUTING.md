@@ -122,3 +122,5 @@ every single day.
 
 Open an issue with what you ran, what happened, and what you expected. If it is
 security-related, use a private advisory instead — [`SECURITY.md`](SECURITY.md).
+
+As versões SemVer são criadas sozinhas a cada push em `main`; veja a seção "Versões" do README para forçar minor ou major.
