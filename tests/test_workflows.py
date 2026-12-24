@@ -475,6 +475,35 @@ def test_the_publish_step_arms_auto_merge():
     )
 
 
+@pytest.mark.parametrize(
+    ("path", "job"), [(DAILY, "pipeline"), (TRAIN, "train")], ids=["daily", "train"]
+)
+def test_the_publish_step_starts_every_required_check_itself(path, job):
+    """GitHub starts no workflow for a branch or PR made with the default token.
+
+    Both required checks must be asked for by name, or auto-merge waits for ever.
+    That is how 139 daily refreshes stacked up without one being published.
+    """
+    commands = run_commands(load(path), job)
+    create = commands.index("gh pr create --base main")
+    for workflow in ("ci.yml", "mutation.yml"):
+        request = f'gh workflow run {workflow} --ref "$branch"'
+        assert request in commands, f"nothing starts {workflow} on the branch"
+        assert commands.index(request) > create, f"{workflow} is asked for before the PR exists"
+        triggers = load(WORKFLOWS / workflow)[True]
+        assert "workflow_dispatch" in triggers, f"{workflow} cannot be started by name"
+    assert load(path)["permissions"]["actions"] == "write"
+
+
+def test_the_daily_mutation_check_compares_with_main_instead_of_running_in_full():
+    """A metrics-only change cannot move the score, so it must not cost the full 36 minutes."""
+    assert "-f compare_to=main" in run_commands(load(DAILY), "pipeline")
+    mutation = load(WORKFLOWS / "mutation.yml")
+    assert mutation[True]["workflow_dispatch"]["inputs"]["compare_to"]["default"] == ""
+    relevance = next(step for step in steps_of(mutation, "mutate") if step.get("id") == "relevance")
+    assert relevance["env"]["BASE_REF"] == "${{ github.base_ref || inputs.compare_to }}"
+
+
 def test_the_publish_step_goes_red_once_days_stack_up_unpublished():
     """Two days is a hiccup; three is a broken publish path.
 
