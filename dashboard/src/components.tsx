@@ -11,6 +11,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 
+import type { DataAge } from "./dataAge";
 import type { DriftArtifact, PipelineStep, Severity, VerdictAction } from "./types";
 
 const SEVERITY_CLASS: Record<Severity, string> = {
@@ -47,11 +48,14 @@ export function ProvenanceBanner({
   warning,
   dataKind,
   generatedAt,
+  delayed = false,
 }: {
   isReal: boolean;
   warning: string | null;
   dataKind: string;
   generatedAt: string;
+  /** Real data that stopped arriving is still real, but it is not live. */
+  delayed?: boolean;
 }) {
   if (!isReal) {
     return (
@@ -87,10 +91,10 @@ export function ProvenanceBanner({
   return (
     <section className="banner banner-real">
       <span className="banner-icon" aria-hidden="true">
-        ✅
+        {delayed ? "🕒" : "✅"}
       </span>
       <div>
-        <h2>Live data</h2>
+        <h2>{delayed ? "Real data, delayed" : "Live data"}</h2>
         <p>
           Computed from real EIA demand (<code>{dataKind}</code>) and Open-Meteo weather, last
           refreshed <time dateTime={generatedAt}>{generatedAt}</time> UTC by the daily
@@ -343,19 +347,42 @@ export function Kpi({
 }
 
 /**
- * The compact provenance pill in the top bar. Like the banner it is driven by
- * `is_real` and by nothing else; unlike the banner it is glanceable — the full
- * explanation stays in `ProvenanceBanner`, which this never replaces.
+ * The compact pill in the top bar: whether the data is real (`is_real`), the day
+ * of its newest hour, and whether that day is too old to be called live. The full
+ * explanations stay in `ProvenanceBanner` and `DelayBanner`.
  */
-export function LiveBadge({ isReal }: { isReal: boolean }) {
+export function LiveBadge({ isReal, age }: { isReal: boolean; age: DataAge }) {
+  if (!isReal) {
+    return (
+      <span className="live-pill live-pill-synthetic">
+        <span className="dot status-alert" aria-hidden="true" />
+        Synthetic data
+      </span>
+    );
+  }
   return (
-    <span className={`live-pill ${isReal ? "live-pill-real" : "live-pill-synthetic"}`}>
-      <span
-        className={`dot ${isReal ? "status-ok" : "status-alert"}`}
-        aria-hidden="true"
-      />
-      {isReal ? "Live data" : "Synthetic data"}
+    <span className={`live-pill ${age.delayed ? "live-pill-delayed" : "live-pill-real"}`}>
+      <span className={`dot ${age.delayed ? "status-warn" : "status-ok"}`} aria-hidden="true" />
+      {age.delayed ? "Delayed" : "Live"} <span className="live-pill-day">· to {age.lastDay}</span>
     </span>
+  );
+}
+
+/** Says that new data stopped arriving, so nobody reads an old verdict as today's. */
+export function DelayBanner({ age }: { age: DataAge }) {
+  return (
+    <section className="banner banner-delayed" role="status">
+      <span className="banner-icon" aria-hidden="true">
+        🕒
+      </span>
+      <div>
+        <h2>Delayed: no new data for {age.days} days</h2>
+        <p>
+          The newest demand hour on this page is from {age.lastDay}. The numbers are real, but the
+          forecast and the drift verdict describe that day, not today.
+        </p>
+      </div>
+    </section>
   );
 }
 

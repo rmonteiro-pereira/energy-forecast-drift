@@ -26,7 +26,8 @@ below is exploration, one anchored section per question:
 
 | Section | Reads |
 |---|---|
-| Top bar: live/synthetic pill + refresh stamp | `drift.json` → `is_real`, `pipeline.json` → `generated_at_utc` |
+| Top bar: live/delayed/synthetic pill with the newest data day + refresh stamp | `drift.json` → `is_real` and `windows.panel_end_utc`, `pipeline.json` → `generated_at_utc` |
+| Delay banner, when the newest hour is more than three days old | `drift.json` → `windows.panel_end_utc` (rule in `src/dataAge.ts`) |
 | Provenance banner | `is_real` — see below |
 | Hero KPIs (MAPE, vs baseline, horizons, ablation) | `model.json` → `metrics.*`, `ablation` |
 | Today's drift verdict, first-class | `drift.json` → `verdict`, `measurable`, `reason` |
@@ -100,7 +101,7 @@ for p in pathlib.Path("/tmp/flagdemo/data").glob("*.json"):
             d["data"]["kind"] = "eia_api_v2"
         p.write_text(json.dumps(d))
 PY
-npx serve /tmp/flagdemo    # same code, same numbers, green "Live data" banner
+npx serve /tmp/flagdemo    # same code, same numbers, a "Live data" banner, or "Real data, delayed"
 ```
 
 Do this on a copy only. Editing `metrics/` by hand would put a false `is_real`
