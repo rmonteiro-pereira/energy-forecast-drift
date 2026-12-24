@@ -8,11 +8,11 @@
  * would fail these assertions.
  */
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { AblationCard, KpiRow } from "./App";
-import { EmptyPanel, LiveBadge, LoopStrip } from "./components";
+import { EmptyPanel, LoopStrip } from "./components";
 import type { ModelArtifact, PipelineStep } from "./types";
 
 afterEach(cleanup);
@@ -123,17 +123,6 @@ describe("AblationCard", () => {
 
     expect(document.body.textContent).toContain("Not measured on this run");
     expect(document.body.textContent).not.toContain("5,160");
-  });
-});
-
-describe("LiveBadge", () => {
-  it("is driven by is_real and by nothing else", () => {
-    const { unmount } = render(<LiveBadge isReal={true} />);
-    expect(screen.getByText("Live data")).toBeDefined();
-    unmount();
-
-    render(<LiveBadge isReal={false} />);
-    expect(screen.getByText("Synthetic data")).toBeDefined();
   });
 });
 

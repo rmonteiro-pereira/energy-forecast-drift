@@ -27,6 +27,7 @@ import {
   Card,
   EmptyPanel,
   Kpi,
+  DelayBanner,
   LiveBadge,
   LoopStrip,
   ProvenanceBanner,
@@ -35,6 +36,7 @@ import {
   VerdictCard,
 } from "./components";
 import { compact, precise, shortDateTime } from "./chartBase";
+import { dataAge } from "./dataAge";
 import { useThemeTokens, type ThemeChoice } from "./theme";
 import type { Metrics, ModelArtifact } from "./types";
 import { useMetrics } from "./useMetrics";
@@ -138,6 +140,7 @@ function Dashboard({
   const served = pipeline.served_model ?? forecast.served_model;
   const trainEnd = served?.train_data_end_utc ?? drift.served_model?.train_data_end_utc ?? null;
   const desktop = useDesktop();
+  const age = dataAge(drift.windows.panel_end_utc, new Date());
 
   return (
     <>
@@ -152,6 +155,8 @@ function Dashboard({
               Hourly {model.data.respondent ?? "PJM"} demand forecasting · drift watched daily,
               in public
             </span>
+            {/* A phone has no room for the day inside the pill. */}
+            {drift.is_real ? <span className="wordmark-day">data to {age.lastDay}</span> : null}
           </span>
         </a>
         <div className="topnav">
@@ -161,7 +166,7 @@ function Dashboard({
           <a href="#loop">The loop</a>
         </div>
         <div className="topbar-actions">
-          <LiveBadge isReal={drift.is_real} />
+          <LiveBadge isReal={drift.is_real} age={age} />
           <span className="tag tag-mono refreshed-tag">
             refreshed {shortDateTime(pipeline.generated_at_utc)} UTC
           </span>
@@ -184,6 +189,7 @@ function Dashboard({
           generatedAt={drift.generated_at_utc}
         />
       ) : null}
+      {drift.is_real && age.delayed ? <DelayBanner age={age} /> : null}
 
       <main>
       <header className="hero" id="top">
@@ -225,7 +231,7 @@ function Dashboard({
 
         <aside className="verdict-panel" aria-labelledby="verdict-heading">
           <div className="verdict-panel-head">
-            <h2 id="verdict-heading">Today&rsquo;s drift verdict</h2>
+            <h2 id="verdict-heading">{age.delayed ? "Latest" : "Today’s"} drift verdict</h2>
             {/* Rule names run long; the chip ellipsizes, so the full name has to
                 stay reachable. */}
             <span className="tag tag-mono" title={`rule ${drift.verdict.rule}`}>
@@ -306,6 +312,7 @@ function Dashboard({
           warning={drift.warning}
           dataKind={drift.data.kind}
           generatedAt={drift.generated_at_utc}
+          delayed={age.delayed}
         />
       ) : null}
 
