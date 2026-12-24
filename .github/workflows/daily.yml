@@ -64,6 +64,7 @@ on:
 permissions:
   contents: write # to push the metrics branch
   pull-requests: write # to open the PR that carries it to main
+  actions: write # to start the two required checks on that branch
 
 concurrency:
   # Never let two runs write metrics/ at the same time.
@@ -288,6 +289,15 @@ jobs:
           if url=$(gh pr create --base main --head "$branch" \
                --title "chore(metrics): daily refresh" \
                --body "Automated refresh from run ${GITHUB_RUN_ID}. Merging publishes the numbers in \`metrics/\`." 2> "$err"); then
+
+            # GitHub does not start `push` or `pull_request` workflows for what
+            # the default token does, so the required checks `test` and `mutate`
+            # would never report and the PR would wait for ever. A direct
+            # request (`workflow_dispatch`) is the documented exception. The
+            # results attach to the head commit, which is what branch
+            # protection reads.
+            gh workflow run ci.yml --ref "$branch"
+            gh workflow run mutation.yml --ref "$branch" -f compare_to=main
 
             # Auto-merge, not a daily click. Branch protection still decides:
             # this publishes only what `test` and `mutate` have already passed,

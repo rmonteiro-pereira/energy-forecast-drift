@@ -45,6 +45,7 @@ on:
 permissions:
   contents: write # to publish the registry as a release asset
   pull-requests: write # to open the PR that carries the measurement to main
+  actions: write # to start the two required checks on that branch
 
 concurrency:
   # Never let two trainings race for the `@champion` alias.
@@ -225,6 +226,10 @@ jobs:
           if url=$(gh pr create --base main --head "$branch" \
                --title "chore(metrics): measurement from training run ${GITHUB_RUN_ID}" \
                --body "Champion trained by run ${GITHUB_RUN_ID}. Merging publishes the measured \`metrics/model.json\` — including the forecast-weather ablation — in place of whatever it currently carries." 2> "$err"); then
+            # Same reason as in daily.yml: nothing starts the required checks
+            # of a PR made with the default token, so ask for them by name.
+            gh workflow run ci.yml --ref "$branch"
+            gh workflow run mutation.yml --ref "$branch" -f compare_to=main
             gh pr merge "${url##*/}" --auto --squash \
               || echo "::warning title=Auto-merge not armed::The PR is open but will not merge itself; publish it by hand."
           else
