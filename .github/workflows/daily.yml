@@ -75,6 +75,8 @@ jobs:
   pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      pr_number: ${{ steps.publish.outputs.pr_number }}
 
     steps:
       - uses: actions/checkout@v7
@@ -223,6 +225,7 @@ jobs:
       # carrying `[skip ci]` into a PR flow would have rebuilt it here.
       # ------------------------------------------------------------------
       - name: Open a PR with the refreshed metrics
+        id: publish
         if: steps.preflight.outputs.has_key == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -290,12 +293,14 @@ jobs:
                --title "chore(metrics): daily refresh" \
                --body "Automated refresh from run ${GITHUB_RUN_ID}. Merging publishes the numbers in \`metrics/\`." 2> "$err"); then
 
+            echo "pr_number=${url##*/}" >> "$GITHUB_OUTPUT"
+
             # GitHub does not start `push` or `pull_request` workflows for what
             # the default token does, so the required checks `test` and `mutate`
             # would never report and the PR would wait for ever. A direct
             # request (`workflow_dispatch`) is the documented exception. The
-            # results attach to the head commit, which is what branch
-            # protection reads.
+            # reporter below verifies the jobs and writes the required
+            # commit statuses for branch protection.
             gh workflow run ci.yml --ref "$branch"
             gh workflow run mutation.yml --ref "$branch" -f compare_to=main
 
@@ -332,3 +337,25 @@ jobs:
             exit 0
           fi
           exit 1
+
+  required-checks:
+    needs: pipeline
+    if: always() && needs.pipeline.outputs.pr_number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 33
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Report verified required checks
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ needs.pipeline.outputs.pr_number }}
+        run: python3 scripts/report_required_checks.py
