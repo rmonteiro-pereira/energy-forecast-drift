@@ -1,10 +1,13 @@
 """Exercise the reporter through its injected REST boundary, without network."""
 
 from copy import deepcopy
+from io import BytesIO
+from urllib.error import HTTPError, URLError
 
 import pytest
 
-from scripts.report_required_checks import report
+from scripts import report_required_checks
+from scripts.report_required_checks import TemporaryError, report, rest_api
 
 REPOSITORY = "owner/energy"
 SHA = "a" * 40
@@ -89,6 +92,7 @@ def test_success_and_links():
         (("base", "ref"), "develop"),
         (("base", "repo", "full_name"), "other/repo"),
         (("head", "ref"), "metrics/daily-no"),
+        (("head", "ref"), "metrics/daily-1-other"),
     ],
 )
 def test_untrusted_pr(path, value):
@@ -108,6 +112,8 @@ def test_untrusted_pr(path, value):
         ([{"filename": "code.py"}], 1),
         ([{"filename": "metrics/a", "previous_filename": "code.py"}], 1),
         ([{"filename": "metrics/a"}], 2),
+        ([{"filename": "metrics/../scripts/x.py"}], 1),
+        ([{"filename": "metrics-other/x.json"}], 1),
         ([{"filename": "metrics/a"}] * 3000, 3000),
     ],
 )
@@ -261,3 +267,81 @@ def test_invalid_success_response_stops():
     with pytest.raises(ValueError):
         execute(invalid)
     assert not api.writes
+
+
+def test_two_jobs_with_the_same_name_are_not_trusted():
+    api = GitHub()
+
+    def doubled(method, path, payload=None):
+        reply = api(method, path, payload)
+        if "/jobs?" in path:
+            reply["jobs"].append({**reply["jobs"][0], "id": 6})
+        return reply
+
+    execute(doubled)
+    assert all(item["state"] == "failure" for item in api.writes)
+
+
+@pytest.mark.parametrize("failing", ["/pulls/1", "/files?", "/runs?", "/jobs?", "/statuses/"])
+def test_a_passing_failure_does_not_stop_the_report(failing):
+    api = GitHub()
+    failures = iter([True, True])
+    moments = iter(range(0, 1000, 20))
+
+    def unsteady(method, path, payload=None):
+        if failing in path and next(failures, False):
+            raise TemporaryError("HTTP 502")
+        return api(method, path, payload)
+
+    report(unsteady, REPOSITORY, 1, clock=lambda: next(moments), sleep=lambda _: None)
+    assert [item["context"] for item in api.writes] == ["test", "mutate"]
+    assert all(item["state"] == "success" for item in api.writes)
+
+
+def test_a_check_that_cannot_be_read_until_the_deadline_is_a_failure():
+    api = GitHub()
+
+    def unreadable(method, path, payload=None):
+        if "mutation.yml" in path:
+            raise TemporaryError("HTTP 502")
+        return api(method, path, payload)
+
+    execute(unreadable)
+    assert [item["state"] for item in api.writes] == ["success", "failure"]
+
+
+def test_a_lasting_failure_to_write_stops_the_report():
+    api = GitHub()
+
+    def unwritable(method, path, payload=None):
+        if method == "POST":
+            raise TemporaryError("HTTP 503")
+        return api(method, path, payload)
+
+    with pytest.raises(TemporaryError):
+        execute(unwritable)
+
+
+def http_error(code):
+    return HTTPError("https://api.github.com/x", code, "message", {}, BytesIO())
+
+
+@pytest.mark.parametrize(
+    "error,expected",
+    [
+        (http_error(502), TemporaryError),
+        (http_error(429), TemporaryError),
+        (URLError("reset"), TemporaryError),
+        (TimeoutError(), TemporaryError),
+        (http_error(404), HTTPError),
+        (http_error(403), HTTPError),
+    ],
+)
+def test_only_passing_failures_are_repeated_and_none_shows_the_token(monkeypatch, error, expected):
+    def fail(request, timeout):
+        raise error
+
+    monkeypatch.setattr(report_required_checks, "urlopen", fail)
+    with pytest.raises(expected) as raised:
+        rest_api("secret-token")("GET", "/x")
+    assert "secret-token" not in str(raised.value)

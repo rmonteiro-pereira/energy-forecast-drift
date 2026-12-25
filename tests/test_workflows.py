@@ -724,7 +724,7 @@ def test_required_status_writer_runs_only_trusted_main_with_isolated_permissions
     job = daily["jobs"]["required-checks"]
     assert job["needs"] == "pipeline"
     assert job["if"] == "always() && needs.pipeline.outputs.pr_number != ''"
-    assert job["timeout-minutes"] == 28
+    assert job["timeout-minutes"] == 33
     assert job["permissions"] == {
         "contents": "read",
         "pull-requests": "read",

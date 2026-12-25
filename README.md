@@ -61,7 +61,7 @@ a run with nothing on the far side of that boundary publishes
 
 | | Status | Notes |
 |---|---|---|
-| **The code** | ✅ real, complete, tested | 426 Python tests + 7 dashboard tests, no network. Every path below runs today, and [`docs/REPRODUCE.md`](docs/REPRODUCE.md) has the transcripts. The tests are themselves measured — see [mutation testing](docs/MUTATION-TESTING.md). |
+| **The code** | ✅ real, complete, tested | 443 Python tests + 7 dashboard tests, no network. Every path below runs today, and [`docs/REPRODUCE.md`](docs/REPRODUCE.md) has the transcripts. The tests are themselves measured — see [mutation testing](docs/MUTATION-TESTING.md). |
 | **EIA hourly demand** | ✅ **real** | 17,520 hourly PJM rows, 2024-08-01 → 2026-08-01, **0 missing hours**, pulled by the finished client the day the key landed. |
 | **Open-Meteo weather** | ✅ **real, and it now reaches the model** | It always reached [`docs/DRIFT-EVALUATION.md`](docs/DRIFT-EVALUATION.md) — real Philadelphia ERA5, derived results committed, raw series cached under gitignored `reports/`. It could not reach the *model* while `resolve_panel` fell back to the fixture as a whole; with real demand in the lake it no longer does. **Caveat on the committed artifacts:** they were produced on 2026-08-01 and record `"weather_site": "philadelphia_pa"`, i.e. one city. The nine-metro blend and the archived day-ahead forecast landed *after* them; no published run has used those yet. |
 | **`forecast.json`, `monitor.json`, `drift.json`, `pipeline.json`** | ✅ **real** | `"is_real": true`, `"kind": "eia_api_v2"`. The rolling MAE, the MAPE, the bias, the PSI/KS signals and the retrain verdict are all measurements of PJM load. |
@@ -179,7 +179,7 @@ uv run python -m drift.run --out metrics/drift.json   # M4: 4 drift types + retr
 uv run python -m pipeline.daily  # M5: the whole loop -> metrics/*.json + PNGs
 uv run python -m serving         # M5: FastAPI on :8000, /forecast from @champion
 
-uv run pytest -v               # 426 tests, no network
+uv run pytest -v               # 443 tests, no network
 
 cd dashboard && npm ci && npm test && npm run build   # M6: static dist/ over metrics/*.json
 ```
@@ -516,7 +516,8 @@ diff, including rename sources. It rejects the 3000-file API cap and rechecks
 the head before writing. It polls every 20 seconds for up to 25 minutes.
 Only successful `test` and `mutate` jobs in the newest matching dispatched runs
 earn successful commit statuses, linked to those runs; other conclusions and
-deadline expiry report failure. API errors stop reporting. The two status
+deadline expiry report failure. A passing failure of GitHub (no answer, 429 or 5xx) is tried
+again; any other API error stops reporting. The two status
 writes are separate REST requests: an error on the second cannot undo the first.
 GitHub offers no atomic head-check-and-status-write operation, so a head move
 after the final read remains possible; statuses target the inspected SHA.
@@ -743,7 +744,7 @@ metrics/    committed artifacts: baseline.json, model.json, drift.json,
             forecast.json, monitor.json, pipeline.json + tables + 2 PNGs
 dashboard/  Vite + React + ECharts over metrics/*.json — no deploy step here
             components.test.tsx  the banner tests (vitest)
-tests/      426 Python tests: idempotency, leakage (backtest *and* features),
+tests/      443 Python tests: idempotency, leakage (backtest *and* features),
             retries, secret redaction, registry wiring, PSI/KS vs scipy, drift
             injection, threshold boundaries, the daily chain, the HTTP surface,
             both workflow YAMLs, and the artifacts' own honesty contract

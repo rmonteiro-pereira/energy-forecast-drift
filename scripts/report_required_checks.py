@@ -12,8 +12,18 @@ import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from http.client import HTTPException
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+POLL_SECONDS = 20
+DEADLINE_SECONDS = 25 * 60
+ATTEMPTS = 5
+
+
+class TemporaryError(Exception):
+    """GitHub did not answer, or answered that it could not right now."""
 
 
 @dataclass(frozen=True)
@@ -21,6 +31,17 @@ class PullRequest:
     sha: str
     branch: str
     changed_files: int
+
+
+@dataclass(frozen=True)
+class RequiredCheck:
+    """A check that main asks for: the workflow that runs it and the job whose name it has."""
+
+    workflow: str
+    job: str
+
+
+REQUIRED_CHECKS = (RequiredCheck("ci.yml", "test"), RequiredCheck("mutation.yml", "mutate"))
 
 
 @dataclass(frozen=True)
@@ -110,7 +131,9 @@ def validate_files(files: list, expected: int) -> None:
                 raise ValueError("PR changes a path outside metrics/")
 
 
-def read_check(api: Callable, root: str, pr: PullRequest, workflow: str, job: str) -> Check:
+def read_check(api: Callable, root: str, pr: PullRequest, required: RequiredCheck) -> Check:
+    workflow = required.workflow
+    job = required.job
     query = urlencode({"event": "workflow_dispatch", "branch": pr.branch, "head_sha": pr.sha})
     runs = pages(api, f"{root}/actions/workflows/{workflow}/runs?{query}", "workflow_runs")
     matching = [
@@ -139,27 +162,47 @@ def read_check(api: Callable, root: str, pr: PullRequest, workflow: str, job: st
     return Check(job, url, result["status"] == "completed", conclusion)
 
 
+def poll_check(api: Callable, root: str, pr: PullRequest, required: RequiredCheck) -> Check:
+    """Read a check, taking a passing failure of GitHub as a check that has not finished."""
+    try:
+        return read_check(api, root, pr, required)
+    except TemporaryError:
+        return Check(required.job, "", False, None)
+
+
+def with_retries(api: Callable, sleep: Callable) -> Callable:
+    """Repeat a request after a passing failure. Writing the same status twice does no harm."""
+
+    def request(method: str, path: str, payload: dict | None = None):
+        for _ in range(ATTEMPTS - 1):
+            try:
+                return api(method, path, payload)
+            except TemporaryError:
+                sleep(POLL_SECONDS)
+        return api(method, path, payload)
+
+    return request
+
+
 def report(
     api: Callable, repository: str, number: int, clock=time.monotonic, sleep=time.sleep
 ) -> None:
     root = f"/repos/{repository}"
     path = f"{root}/pulls/{number}"
-    pr = parse_pr(api("GET", path), repository)
-    validate_files(pages(api, f"{path}/files"), pr.changed_files)
-    deadline = clock() + 25 * 60
+    steady_api = with_retries(api, sleep)
+    pr = parse_pr(steady_api("GET", path), repository)
+    validate_files(pages(steady_api, f"{path}/files"), pr.changed_files)
+    deadline = clock() + DEADLINE_SECONDS
     while True:
-        checks = [
-            read_check(api, root, pr, workflow, job)
-            for workflow, job in (("ci.yml", "test"), ("mutation.yml", "mutate"))
-        ]
+        checks = [poll_check(api, root, pr, required) for required in REQUIRED_CHECKS]
         statuses = decide(checks, clock() >= deadline)
         if statuses:
             break
-        sleep(20)
-    if parse_pr(api("GET", path), repository) != pr:
+        sleep(POLL_SECONDS)
+    if parse_pr(steady_api("GET", path), repository) != pr:
         raise ValueError("PR head or metadata moved while waiting")
     for status in statuses:
-        reply = api("POST", f"{root}/statuses/{pr.sha}", status)
+        reply = steady_api("POST", f"{root}/statuses/{pr.sha}", status)
         positive(reply["id"])
         if reply["state"] != status["state"] or reply["context"] != status["context"]:
             raise ValueError("Unexpected status response")
@@ -174,11 +217,18 @@ def rest_api(token: str) -> Callable:
             "X-GitHub-Api-Version": "2022-11-28",
         }
         request = Request(f"https://api.github.com{path}", body, headers, method=method)
-        with urlopen(request, timeout=30) as response:
-            expected = 201 if method == "POST" else 200
-            if response.status != expected:
-                raise ValueError("Unexpected GitHub HTTP status")
-            return json.load(response)
+        try:
+            with urlopen(request, timeout=30) as response:
+                expected = 201 if method == "POST" else 200
+                if response.status != expected:
+                    raise ValueError("Unexpected GitHub HTTP status")
+                return json.load(response)
+        except HTTPError as error:
+            if error.code == 429 or error.code >= 500:
+                raise TemporaryError(f"GitHub answered HTTP {error.code}") from error
+            raise
+        except (OSError, HTTPException) as error:
+            raise TemporaryError(f"No answer from GitHub: {type(error).__name__}") from error
 
     return request
 
