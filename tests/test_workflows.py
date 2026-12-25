@@ -717,3 +717,30 @@ def test_ci_guards_the_things_that_must_never_be_committed():
     commands = run_commands(load(CI), "test")
     assert "mlruns" in commands
     assert "5M" in commands, "the metrics/ size guard is what keeps the repo small"
+
+
+def test_required_status_writer_runs_only_trusted_main_with_isolated_permissions():
+    daily = load(DAILY)
+    job = daily["jobs"]["required-checks"]
+    assert job["needs"] == "pipeline"
+    assert job["if"] == "always() && needs.pipeline.outputs.pr_number != ''"
+    assert job["timeout-minutes"] == 28
+    assert job["permissions"] == {
+        "contents": "read",
+        "pull-requests": "read",
+        "actions": "read",
+        "statuses": "write",
+    }
+    assert job["steps"][0]["uses"].startswith("actions/checkout@")
+    assert job["steps"][0]["with"] == {"ref": "main", "persist-credentials": False}
+    assert len(job["steps"]) == 2
+    assert job["steps"][1]["run"] == "python3 scripts/report_required_checks.py"
+    assert job["steps"][1]["env"]["PR_NUMBER"] == "${{ needs.pipeline.outputs.pr_number }}"
+    assert "${{" not in run_commands(daily, "required-checks")
+    for path in WORKFLOWS.glob("*.yml"):
+        workflow = load(path)
+        assert workflow.get("permissions", {}).get("statuses") != "write"
+        for name, other in workflow["jobs"].items():
+            if path == DAILY and name == "required-checks":
+                continue
+            assert other.get("permissions", {}).get("statuses") != "write"
